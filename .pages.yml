@@ -155,6 +155,33 @@ content:
               values: [source, pdf, code, dataset, slides, video]
           - name: url
             type: string
+      - name: awards
+        label: Awards
+        description: "List the main award first. All awards appear on the paper page and in the CV."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name} ({date})"
+        fields:
+          - name: name
+            label: Award name
+            type: string
+            required: true
+          - name: issuer
+            label: Awarding organisation or conference
+            type: string
+          - name: date
+            label: Award year
+            type: string
+            required: true
+            description: "Use the year of the award, e.g. 2026, even if the paper appeared earlier."
+          - name: url
+            label: Award or certificate URL
+            type: string
+          - name: note
+            label: Additional details (website only)
+            type: text
       - name: featured
         type: boolean
       - name: draft

@@ -321,6 +321,15 @@ class SiteContractTests(unittest.TestCase):
         self.assertIn("publisher", metadata_fields)
         self.assertIn("article_number", metadata_fields)
 
+        self.assertIn("awards", publication_fields)
+        awards = publication_fields["awards"]
+        self.assertFalse(awards.get("required", False))
+        self.assertTrue(awards["list"])
+        award_fields = {f["name"]: f for f in awards["fields"]}
+        self.assertTrue(award_fields["name"]["required"])
+        for key in ("name", "issuer", "date", "url", "note"):
+            self.assertFalse(award_fields[key].get("readonly", False))
+
         for name in ["talks", "blog", "teaching"]:
             fields = {field["name"]: field for field in collections[name]["fields"]}
             self.assertTrue(fields["draft"]["default"])

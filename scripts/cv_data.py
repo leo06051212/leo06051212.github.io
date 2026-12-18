@@ -134,6 +134,7 @@ class CvPublication:
     publisher: str
     doi: str
     source_url: str
+    awards: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -432,6 +433,29 @@ def _source_url(metadata: dict[str, Any], path: Path) -> str:
     return ""
 
 
+def _publication_awards(metadata: dict[str, Any], path: Path) -> tuple[str, ...]:
+    awards = metadata.get("awards")
+    if awards is None:
+        return ()
+    if not isinstance(awards, list):
+        raise _field_error(path, "awards", "must be a list")
+    labels = []
+    for i, award in enumerate(awards):
+        field = f"awards[{i}]"
+        if isinstance(award, str):
+            labels.append(_required_string(award, path, field))
+            continue
+        if not isinstance(award, dict):
+            raise _field_error(path, field, "must be a mapping or string")
+        name = _required_string(award.get("name"), path, f"{field}.name")
+        issuer = _optional_string(award.get("issuer"), path, f"{field}.issuer")
+        year = _optional_string(award.get("date"), path, f"{field}.date")
+        if issuer and issuer.casefold() not in name.casefold():
+            name += f", {issuer}"
+        labels.append(f"{name} ({year})" if year else name)
+    return tuple(labels)
+
+
 def _publication_values(
     metadata: dict[str, Any], path: Path
 ) -> tuple[str, tuple[str, ...], datetime, str, dict[str, Any], str, str]:
@@ -588,6 +612,7 @@ def _load_publications(
                     ),
                     doi=doi,
                     source_url=source_url,
+                    awards=_publication_awards(metadata, index),
                 )
             )
 

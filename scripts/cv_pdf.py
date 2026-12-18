@@ -562,10 +562,13 @@ def _story(document: CvDocument, styles: dict[str, ParagraphStyle]):
         if publication.source_url:
             links.append(_link("source", publication.source_url))
         link_line = f"<br/>{' · '.join(links)}" if links else ""
+        award_lines = "".join(
+            f"<br/><b>{_markup(award)}</b>" for award in publication.awards
+        )
         publication_entries.append(
             _EntryParagraph(
                 f"<b>{_markup(publication.title)}</b><br/>{authors}<br/>"
-                f"{', '.join(citation_parts)}{link_line}",
+                f"{', '.join(citation_parts)}{award_lines}{link_line}",
                 styles["entry"],
             )
         )

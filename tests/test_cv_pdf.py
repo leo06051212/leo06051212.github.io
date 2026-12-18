@@ -38,6 +38,10 @@ class CvPdfTests(unittest.TestCase):
             )
             if index == 0:
                 metadata["title"] = "Safe <Research> & Development"
+                metadata["awards"] = [
+                    {"name": "Demo & Design", "date": "2026", "note": "Web only"},
+                    {"name": "Readers' <Choice>"},
+                ]
             write_frontmatter(
                 root / f"content/publications/paper-{index:02d}/index.md",
                 metadata,
@@ -116,6 +120,17 @@ class CvPdfTests(unittest.TestCase):
         self.assertEqual(reader.metadata.author, "Sean Longyu Ma")
         self.assertEqual(result.page_count, len(reader.pages))
         self.assertGreater(result.byte_count, 10_000)
+
+    def test_publication_awards_stay_with_the_paper_and_omit_web_notes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output, _ = self._render_fixture(Path(directory))
+            pages = [page.extract_text() for page in PdfReader(output).pages]
+            text = "\n".join(pages)
+            self.assertEqual(text.count("Demo & Design (2026)"), 1)
+            paper_page = next(p for p in pages if "Safe <Research> & Development" in p)
+            self.assertIn("Demo & Design (2026)", paper_page)
+            self.assertIn("Readers' <Choice>", paper_page)
+            self.assertNotIn("Web only", text)
 
     def test_pdf_uses_cv_role_instead_of_public_role(self):
         temporary = tempfile.TemporaryDirectory()
