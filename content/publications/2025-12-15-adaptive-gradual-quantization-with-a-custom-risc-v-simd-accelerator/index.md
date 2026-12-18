@@ -6,6 +6,7 @@ authors:
 - me
 - Chiu-Wing Sham
 date: '2025-12-15T00:00:00Z'
+lastmod: 2026-12-18
 publication_types:
 - paper-conference
 publication:
@@ -26,6 +27,12 @@ abstract: 'Neural network quantization is essential for deploying deep learning 
   delivers both high performance and efficiency.'
 summary: ''
 featured: true
+awards:
+- name: MCSoC Best Paper Runner-Up Award
+  level: runner_up
+  issuer: MCSoC
+  date: '2025'
+  url: https://www.cs.auckland.ac.nz/~csha092/certificate/BP-RunnerUp_MCSOC2025.pdf
 draft: false
 cv_provenance: migrated_legacy
 hugoblox:
