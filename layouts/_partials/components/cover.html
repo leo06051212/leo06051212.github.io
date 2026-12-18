@@ -1,6 +1,6 @@
 {{/* Render the same direct cover selected for Blog and Talks cards. */}}
 {{ $cover_url := "" }}
-{{ if or (eq .Type "blog") (eq .Type "events") }}
+{{ if and (or (eq .Type "blog") (eq .Type "events")) (not .Params.cover.preview_only) }}
   {{ $cover_url = partial "functions/resolve_content_cover_url.html" . }}
 {{ end }}
 {{ with $cover_url }}

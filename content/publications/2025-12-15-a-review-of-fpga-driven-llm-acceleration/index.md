@@ -8,6 +8,7 @@ authors:
   - Chiu-Wing Sham
   - Nan Zou
 date: 2025-12-15T00:00:00Z
+lastmod: 2026-12-18
 publication_types:
   - paper-conference
 publication:
@@ -30,7 +31,16 @@ abstract: "This paper provides a brief review of FPGA-based acceleration
   technologies. Additionally, we have curated and organized the collected
   literature, which is available for public access and review on our github
   repository: https://github.com/FYL-Lib/FPGA.git."
-featured: false
+featured: true
+awards:
+  - name: MCSoC Best Viewed Video Award
+    issuer: MCSoC
+    date: '2026'
+    url: https://mcsoc-forum.org/site/index.php/award/
+    note: >-
+      Awarded in Shanghai on 16 December 2026 for Yulin Fu's presentation
+      at MCSoC 2025.
+      [Read the story and see the certificate](/blog/2026-12-16-mcsoc-video-award/).
 draft: false
 cv_provenance: migrated_legacy
 hugoblox:
@@ -39,6 +49,8 @@ hugoblox:
 links:
   - type: source
     url: https://ieeexplore.ieee.org/document/11310915
+  - type: video
+    url: https://www.youtube.com/watch?v=i1Jvxc7NH54
 citation: Y. Fu, J. Li, C. Cheng, S. L. Ma, C. -W. Sham and N. Zou, "A Review of
   FPGA-Driven LLM Acceleration," 2025 IEEE 18th International Symposium on
   Embedded Multicore/Many-core Systems-on-Chip (MCSoC), Singapore, Singapore,

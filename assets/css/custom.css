@@ -26,6 +26,24 @@ textarea,
 .page-footer,
 footer { font-family: var(--sean-interface-font); }
 .prose { max-width: 72ch; }
+.publication-award { margin: .4rem 0; }
+.publication-award [data-pagefind-filter^="award:"],
+article .rounded-full[data-pagefind-filter^="award:"] {
+  max-width: 100%;
+  border-radius: .6rem;
+  flex-wrap: wrap;
+}
+[data-pagefind-filter^="award:"] > .truncate {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.rounded-full[data-pagefind-filter^="award:"] > .hidden {
+  display: inline;
+  overflow-wrap: anywhere;
+}
+article [data-pagefind-filter^="award:"] a { text-decoration: underline; }
 .page-footer, footer { border-top: 1px solid var(--sean-rule); }
 @media (max-width: 640px) {
   h1 { font-size: clamp(2rem, 10vw, 3rem); }

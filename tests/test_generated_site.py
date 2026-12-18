@@ -116,6 +116,39 @@ def parse_generated_page(path: Path) -> GeneratedContentParser:
 
 
 class GeneratedSiteTests(unittest.TestCase):
+    def test_award_and_video_follow_the_original_publication(self):
+        paper = "/publications/2025-12-15-a-review-of-fpga-driven-llm-acceleration/"
+        public = ROOT / "public"
+        listing = public / "publications"
+        pages = [listing / "index.html", *listing.glob("page/*/index.html")]
+        # The paper can move onto later pages as new work is published.
+        citations = [
+            row for path in pages
+            for row in path.read_text(encoding="utf-8").split('class="pub-list-item view-citation"')[1:]
+            if paper in row.split("</div>", 1)[0]
+        ]
+        self.assertEqual(len(citations), 1)
+        citation = GeneratedContentParser()
+        citation.feed(citations[0])
+        detail = parse_generated_page(public / paper.strip("/") / "index.html")
+        for page in (citation, detail):
+            self.assertIn("MCSoC Best Viewed Video Award", page.text)
+            self.assertIn("2026", page.text)
+            self.assertIn("https://www.youtube.com/watch?v=i1Jvxc7NH54", page.links)
+            self.assertIn("https://mcsoc-forum.org/site/index.php/award/", page.links)
+            self.assertIn("https://doi.org/10.1109/MCSoC67473.2025.00018", page.links)
+
+    def test_award_story_has_one_full_certificate_and_the_presentation(self):
+        public = ROOT / "public"
+        post = public / "blog/2026-12-16-mcsoc-video-award/index.html"
+        self.assertTrue(post.is_file())
+        html = post.read_text(encoding="utf-8")
+        certificate = "/uploads/blog/mcsoc-2026-certificate.png"
+        self.assertTrue((public / certificate.lstrip("/")).is_file())
+        self.assertEqual(len(re.findall(r'<img\b[^>]*\bsrc=["\']?' + re.escape(certificate), html)), 1)
+        self.assertRegex(html, r'<iframe\b[^>]+/embed/i1Jvxc7NH54')
+        self.assertIn("/publications/2025-12-15-a-review-of-fpga-driven-llm-acceleration/", parse_generated_page(post).links)
+
     def test_homepage_uses_recruitment_facing_academic_role(self):
         text = parse_generated_page(ROOT / "public/index.html").text
 

@@ -48,7 +48,7 @@
         {{ $src := . }}
         {{ if not (or (strings.HasPrefix $src "http://") (strings.HasPrefix $src "https://")) }}{{ $src = $src | relURL }}{{ end }}
         <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="block w-full h-full">
-          <img class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          <img class="w-full h-full {{ if eq $item.Params.cover.fit "contain" }}object-contain{{ else }}object-cover transition-transform duration-500 ease-out group-hover:scale-105{{ end }}"
                src="{{ $src }}"
                loading="lazy"
                decoding="async"

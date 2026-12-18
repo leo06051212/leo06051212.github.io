@@ -1,0 +1,25 @@
+{{/* HugoBlox citation view: retain the citation, then show the award and its own year. */}}
+{{ $item := .item }}
+{{ $year := (time ($item.Params.event_start | default $item.Date)).Format "2006" }}
+{{ $pub := partial "functions/resolve_publication.html" $item }}
+{{ $apa := eq (site.Params.hugoblox.content.citations.style | default "apa") "apa" }}
+<div class="pub-list-item view-citation" style="margin-bottom: 1rem">
+  <i class="far fa-file-alt pub-icon" aria-hidden="true"></i>
+  <span class="article-metadata li-cite-author">
+    {{ partial "page_metadata_authors" $item }}{{ if not $apa }}.{{ end }}
+  </span>
+  {{ if $apa }}({{ $year }}).{{ end }}
+  <a href="{{ $item.RelPermalink }}"{{ if $apa }} class="underline"{{ end }}>{{ $item.Title }}</a>.
+  {{ with $pub.display_short }}{{ . | markdownify }}{{ if $apa }}.{{ else }},{{ end }}{{ end }}
+  {{ if not $apa }}{{ $year }}.{{ end }}
+  {{ with $item.Params.awards }}
+    <div class="publication-award">
+      {{ partial "components/award_badge.html" (dict "award" (index . 0) "page" $item "variant" "pill") }}
+    </div>
+  {{ end }}
+  {{ if partial "functions/has_attachments" $item }}
+  <div class="flex flex-wrap space-x-3">
+    {{ partial "page_links" (dict "page" $item "is_list" 1) }}
+  </div>
+  {{ end }}
+</div>
