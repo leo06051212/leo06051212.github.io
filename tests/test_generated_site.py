@@ -94,15 +94,26 @@ class GeneratedContentParser(HTMLParser):
         super().__init__()
         self.text_parts = []
         self.links = []
+        self.award_badges = []
+        self._badge = None
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
         if tag == "a" and attributes.get("href"):
             self.links.append(attributes["href"])
+            if attributes.get("data-pagefind-filter", "").startswith("award:"):
+                self._badge = []
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._badge is not None:
+            self.award_badges.append(" ".join(self._badge))
+            self._badge = None
 
     def handle_data(self, data):
         if data.strip():
             self.text_parts.append(data.strip())
+            if self._badge is not None:
+                self._badge.append(data.strip())
 
     @property
     def text(self):
@@ -131,9 +142,13 @@ class GeneratedSiteTests(unittest.TestCase):
         citation = GeneratedContentParser()
         citation.feed(citations[0])
         detail = parse_generated_page(public / paper.strip("/") / "index.html")
-        for page in (citation, detail):
-            self.assertIn("MCSoC Best Viewed Video Award", page.text)
-            self.assertIn("2026", page.text)
+        views = [citation, detail]
+        metadata = yaml.safe_load((ROOT / "content" / paper.strip("/") / "index.md")
+                                  .read_text(encoding="utf-8").split("---", 2)[1])
+        if metadata.get("featured"):
+            views.append(parse_generated_page(public / "index.html"))
+        for page in views:
+            self.assertIn("MCSoC Best Viewed Video Award · MCSoC · 2026", page.award_badges)
             self.assertIn("https://www.youtube.com/watch?v=i1Jvxc7NH54", page.links)
             self.assertIn("https://mcsoc-forum.org/site/index.php/award/", page.links)
             self.assertIn("https://doi.org/10.1109/MCSoC67473.2025.00018", page.links)

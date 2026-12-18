@@ -41,6 +41,7 @@ class CvPdfTests(unittest.TestCase):
                 metadata["awards"] = [
                     {"name": "Demo & Design", "date": "2026", "note": "Web only"},
                     {"name": "Readers' <Choice>"},
+                    {"name": "Acme Award", "issuer": "ACM", "date": "2027"},
                 ]
             write_frontmatter(
                 root / f"content/publications/paper-{index:02d}/index.md",
@@ -130,6 +131,7 @@ class CvPdfTests(unittest.TestCase):
             paper_page = next(p for p in pages if "Safe <Research> & Development" in p)
             self.assertIn("Demo & Design (2026)", paper_page)
             self.assertIn("Readers' <Choice>", paper_page)
+            self.assertIn("Acme Award, ACM (2027)", paper_page)
             self.assertNotIn("Web only", text)
 
     def test_pdf_uses_cv_role_instead_of_public_role(self):

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import html
+import re
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -450,7 +451,7 @@ def _publication_awards(metadata: dict[str, Any], path: Path) -> tuple[str, ...]
         name = _required_string(award.get("name"), path, f"{field}.name")
         issuer = _optional_string(award.get("issuer"), path, f"{field}.issuer")
         year = _optional_string(award.get("date"), path, f"{field}.date")
-        if issuer and issuer.casefold() not in name.casefold():
+        if issuer and not re.search(rf"(?<!\w){re.escape(issuer)}(?!\w)", name, re.I):
             name += f", {issuer}"
         labels.append(f"{name} ({year})" if year else name)
     return tuple(labels)
